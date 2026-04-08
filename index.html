@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portugal por Regiões - Mapa Interativo</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🇵🇹 Portugal por Regiões</h1>
+            <p>Descobre as regiões, cidades principais e curiosidades de Portugal</p>
+        </header>
+        
+        <div class="search-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Pesquisa por região, cidade ou curiosidade...">
+                <button id="searchBtn"><i class="fas fa-search"></i> Pesquisar</button>
+            </div>
+            <div class="region-filter">
+                <label for="regionSelect">Filtrar por Região:</label>
+                <select id="regionSelect">
+                    <option value="">Todas as Regiões</option>
+                    <option value="Norte">Norte</option>
+                    <option value="Centro">Centro</option>
+                    <option value="Lisboa e Vale do Tejo">Lisboa e Vale do Tejo</option>
+                    <option value="Alentejo">Alentejo</option>
+                    <option value="Algarve">Algarve</option>
+                    <option value="Madeira">Madeira</option>
+                    <option value="Açores">Açores</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="map-section">
+                <div id="map"></div>
+                <div class="map-controls">
+                    <button id="zoomIn"><i class="fas fa-plus"></i></button>
+                    <button id="zoomOut"><i class="fas fa-minus"></i></button>
+                    <button id="resetView"><i class="fas fa-undo"></i> Reset</button>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <div class="info-header">
+                    <h2 id="regionTitle">Seleciona uma Região ou Cidade</h2>
+                    <div class="region-badge" id="regionBadge"></div>
+                </div>
+                
+                <div class="info-content" id="infoContent">
+                    <p style="text-align: center; color: #666; padding: 40px;">
+                        <i class="fas fa-info-circle" style="font-size: 3em; color: #4facfe; margin-bottom: 20px;"></i><br>
+                        Clica num ponto no mapa ou pesquisa por uma região/cidade para ver as informações
+                    </p>
+                </div>
+                
+                <div class="cities-list" id="citiesList">
+                    <h3><i class="fas fa-city"></i> Cidades Principais</h3>
+                    <ul id="citiesUl"></ul>
+                </div>
+                
+                <div class="fun-facts" id="funFacts">
+                    <h3><i class="fas fa-lightbulb"></i> Curiosidades</h3>
+                    <div id="factsContent"></div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Dados baseados em informações públicas | Desenvolvido com ❤️ por MacBot</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
